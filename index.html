@@ -6,8 +6,12 @@
 <meta name="theme-color" content="#ffffff" id="metaTheme">
 <title>Conversor de Receitas</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Receitas">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <script>
   /* Aplica o tema antes de pintar, para não piscar */
   (function(){
@@ -57,7 +61,7 @@
     --shadow-lift: 0 10px 24px -12px rgba(0,0,0,.35);
     --shadow-menu: 0 12px 32px -8px rgba(0,0,0,.22);
     --shadow-modal: 0 30px 60px -12px rgba(0,0,0,.45);
-    --nav-h: calc(72px + env(safe-area-inset-bottom));
+    --nav-h: calc(65px + env(safe-area-inset-bottom));   /* 64 px de aba + 1 px de borda + área do indicador do iPhone */
     --pad: 20px;
   }
   .dark{
@@ -128,7 +132,7 @@
     border-top:1px solid rgb(var(--border-default)); -webkit-user-select:none; user-select:none; }
   .main-tabs{ max-width:720px; margin:0 auto; display:flex; }
   .main-tab-btn{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-height:64px; padding:8px 4px 6px; font-size:12px; font-weight:600; color: rgb(var(--text-muted)); position:relative; }
+    height:64px; padding:8px 4px 6px; font-size:12px; font-weight:600; color: rgb(var(--text-muted)); position:relative; }
   .main-tab-btn svg{ margin-bottom:4px; }
   .main-tab-btn.active{ color: rgb(var(--text-primary)); }
   .main-tab-btn.active::after{ content:''; position:absolute; bottom:5px; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:3px; background-color: var(--acc); }
@@ -229,7 +233,7 @@
   .hero-card.nophoto{ aspect-ratio:auto; min-height:150px; display:flex; flex-direction:column; justify-content:flex-end; padding:18px; }
   .hero-card.nophoto .cap{ position:static; padding:0; background:none; color: rgb(var(--text-primary)); }
   .hero-card.nophoto .cap .kicker{ color: var(--acc-text); }
-  .hero-card.nophoto .big-n{ position:absolute; right:16px; top:4px; font-family: var(--font-serif); font-style:italic; font-size:88px; line-height:1; color: rgb(var(--acc-rgb) / .22); }
+  .hero-card.nophoto .big-n{ position:absolute; right:16px; top:8px; font-family: var(--font-serif); font-style:italic; font-size:64px; line-height:1; color: rgb(var(--acc-rgb) / .22); }
 
   .recipe-list{ margin-top:6px; }
   .recipe-row{ display:flex; align-items:center; width:100%; min-height:78px; text-align:left; padding:12px 0; border-bottom:1px solid rgb(var(--border-default)); }
@@ -580,7 +584,8 @@
   @media (min-width:600px){ .modal-overlay{ align-items:center; } .modal-panel{ border-radius:28px; } }
   @media (min-width:560px){ .page-title{ font-size:56px; } .recipe-title{ font-size:52px; } }
   .recipe-row.hero-card{ display:block; padding:0; min-height:0; border-bottom:none; }
-  .recipe-row.hero-card.nophoto{ display:flex; padding:18px; }
+  .recipe-row.hero-card.nophoto{ display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end; padding:18px 18px 20px; min-height:140px; }
+  .hero-card.nophoto .cap{ padding-right:64px; }
   /* Título da tela (primeiro rótulo da view) em tamanho de página */
   .view > .group-label:first-child, .view > .back-btn + .group-label, .view > .back-btn + .back-btn + .group-label{ font-size:40px; line-height:1; margin:6px 0 18px !important; }
   .view > .group-label:first-child .count, .view > .back-btn + .group-label .count{ font-size:14px; }
@@ -618,10 +623,10 @@
 <script src="config.js"></script>
 <script>
 /* =====================================================================
-   Conversor de Receitas — v4.0.0
+   Conversor de Receitas — v4.0.1
    Design: Editorial (Instrument Serif + Inter Tight). Sem dependências, funciona offline (PWA).
    ===================================================================== */
-var APP_VERSION = '4.0.0';
+var APP_VERSION = '4.0.1';
 var STORE_KEY = 'receitas_app_v1';      /* mesma chave da v1: dados antigos continuam */
 var THEME_KEY = 'receitas_tema';
 var EXPORT_KEY = 'receitas_ultimo_backup';
@@ -2963,8 +2968,8 @@ if (retornoDrive){
   if (retornoDrive.erro) toast(retornoDrive.erro, 'err');
   else if (retornoDrive.acao) driveExecutar(retornoDrive.acao, true);
 }
-function medirBarra(){ var t = document.querySelector('.tabs-wrap'); if (t) document.documentElement.style.setProperty('--nav-h', t.offsetHeight + 'px'); }
-medirBarra(); window.addEventListener('resize', medirBarra);
+/* A altura da barra agora vem só do CSS (com env(safe-area-inset-bottom)). Medir por JS no
+   carregamento falhava no iPhone: a área segura ainda valia 0 e o botão "Nova receita" ficava cortado. */
 try { if (!localStorage.getItem(STORE_KEY)) saveData(); } catch(e){}
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:'){

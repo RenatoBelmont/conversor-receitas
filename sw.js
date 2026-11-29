@@ -2,8 +2,8 @@
    Rede primeiro: com internet, sempre pega a versão mais nova publicada;
    sem internet, usa a cópia guardada. (A v1 usava cache primeiro e
    nunca mostrava atualizações.) */
-var CACHE = 'receitas-v3.0.0';
-var ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './vendor/jspdf.umd.min.js', './vendor/fonts/Lora-Regular.ttf', './vendor/fonts/Lora-Italic.ttf', './vendor/fonts/Lora-SemiBold.ttf'];
+var CACHE = 'receitas-v4.0.0';
+var ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './vendor/jspdf.umd.min.js', './vendor/fonts/Lora-Regular.ttf', './vendor/fonts/Lora-Italic.ttf', './vendor/fonts/Lora-SemiBold.ttf', './vendor/fonts/instrument-serif-latin-400-normal.woff2', './vendor/fonts/instrument-serif-latin-400-italic.woff2', './vendor/fonts/inter-tight-latin-400-normal.woff2', './vendor/fonts/inter-tight-latin-500-normal.woff2', './vendor/fonts/inter-tight-latin-600-normal.woff2', './vendor/fonts/inter-tight-latin-700-normal.woff2', './vendor/fonts/inter-tight-latin-800-normal.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
